@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Панель модерации — Честная цена</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="dentistry-data.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-inner admin-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ч.</span>Честная цена</a>
+    <a href="index.html">Открыть каталог</a>
+    <button class="secondary" id="logout" hidden>Выйти</button>
+  </div></header>
+  <main class="wrap admin-content">
+    <div id="loginView"><form id="loginForm" class="panel login-form">
+      <h1>Панель модерации</h1>
+      <p>Демонстрационный вход в этом браузере. Имя и пароль: <strong>admin</strong>.</p>
+      <label class="field">Имя<input name="login" autocomplete="username" required></label>
+      <label class="field">Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+      <p id="loginError" class="error" role="alert"></p>
+      <button class="primary">Войти</button>
+    </form></div>
+    <div id="adminView" hidden>
+      <div class="page-heading"><h1>Панель модерации</h1><p>Данные и действия сохраняются в этом браузере.</p></div>
+      <nav class="chips" id="adminNav" aria-label="Разделы панели">
+        <button data-tab="moderation">Заявки</button><button data-tab="offers">Предложения</button>
+        <button data-tab="organizations">Организации</button><button data-tab="services">Услуги</button><button data-tab="categories">Категории</button>
+      </nav>
+      <p class="error" id="adminError" role="alert"></p>
+      <section id="adminSection" aria-label="Содержимое раздела"></section>
+    </div>
+  </main>
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <form id="editorForm">
+      <h2 id="editorTitle"></h2>
+      <div id="editorFields"></div>
+      <p class="error" id="editorError" role="alert"></p>
+      <div class="editor-actions"><button type="button" class="secondary" id="cancelEditor">Отмена</button><button id="submitEditor" class="primary">Сохранить</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
